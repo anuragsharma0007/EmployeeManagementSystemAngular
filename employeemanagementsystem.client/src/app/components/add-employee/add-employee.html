@@ -1,0 +1,80 @@
+<div class="add-employee-container">
+
+  <h2>Add Employee</h2>
+
+  <form #employeeForm="ngForm"
+        (ngSubmit)="addEmployee()">
+
+    <label>Employee Name</label>
+    <input type="text"
+           name="name"
+           [(ngModel)]="employee.name"
+           required
+           maxlength="100">
+
+    <label>Email</label>
+    <input type="email"
+           name="email"
+           [(ngModel)]="employee.email"
+           required
+           email>
+
+    <label>Phone Number</label>
+    <input type="tel"
+           name="phone"
+           [(ngModel)]="employee.phone"
+           required>
+
+    <label>Salary</label>
+    <input type="number"
+           name="salary"
+           [(ngModel)]="employee.salary"
+           min="0"
+           required>
+
+    <label>Joining Date</label>
+    <input type="date"
+           name="joiningDate"
+           [(ngModel)]="employee.joiningDate"
+           required>
+
+    <label>Select Department</label>
+
+    <select name="departmentId"
+            [(ngModel)]="employee.departmentId"
+            required>
+
+      <option [ngValue]="0" disabled>
+        -- Select Department --
+      </option>
+
+      @for (department of departments; track department.departmentId) {
+
+      <option [ngValue]="department.departmentId">
+        {{ department.departmentName }}
+      </option>
+
+      }
+
+    </select>
+
+    <div class="checkbox-container">
+      <input type="checkbox"
+             name="isActive"
+             [(ngModel)]="employee.isActive">
+
+      <label>Active Employee</label>
+    </div>
+
+    <button type="submit"
+            [disabled]="employeeForm.invalid ||
+                    employee.departmentId === 0">
+      Add Employee
+    </button>
+
+  </form>
+
+  <p class="success-message">{{ message }}</p>
+  <p class="error-message">{{ errorMessage }}</p>
+
+</div>

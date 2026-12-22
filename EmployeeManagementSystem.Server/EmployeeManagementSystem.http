@@ -1,0 +1,79 @@
+@baseUrl = https://localhost:7081
+@departmentId = 1
+@employeeId = 2
+
+### 1. Get All Departments
+
+GET {{baseUrl}}/api/departments
+Accept: application/json
+
+### 2. Create Department
+
+POST {{baseUrl}}/api/departments
+Content-Type: application/json
+
+{
+    "departmentName": "IT",
+    "description": "Information Technology Department"
+}
+
+### 3. Get All Employees
+
+GET {{baseUrl}}/api/employees
+Accept: application/json
+
+### 4. Add Employee
+
+POST {{baseUrl}}/api/employees
+Content-Type: application/json
+
+{
+    "name": "Anurag Sharma",
+    "email": "anurag@example.com",
+    "phone": "9876543210",
+    "salary": 45000,
+    "joiningDate": "2026-12-21",
+    "isActive": true,
+    "departmentId": {{departmentId}}
+}
+
+### 5. Get Employee By ID
+
+GET {{baseUrl}}/api/employees/{{employeeId}}
+Accept: application/json
+
+### 6. Update Employee
+
+PUT {{baseUrl}}/api/employees/{{employeeId}}
+Content-Type: application/json
+
+{
+    "employeeId": {{employeeId}},
+    "name": "Anurag Sharma",
+    "email": "anurag@example.com",
+    "phone": "9876543210",
+    "salary": 55000,
+    "joiningDate": "2026-12-21",
+    "isActive": true,
+    "departmentId": {{departmentId}}
+}
+
+### 7. Delete Employee
+
+DELETE {{baseUrl}}/api/employees/{{employeeId}}
+
+###
+
+### Test Employees API
+
+GET https://localhost:7081/api/employees
+Accept: application/json
+
+###
+
+### Test Departments API
+
+GET https://localhost:7081/api/departments
+Accept: application/json
+
+###
